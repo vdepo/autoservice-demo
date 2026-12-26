@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Автосервис и детейлинг — онлайн-запись</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header__top">
+        <div class="header__brand">
+          <h1 class="header__title">Автосервис и детейлинг</h1>
+          <p class="header__subtitle">Рассчитайте ориентировочную стоимость и выберите удобное время визита.</p>
+        </div>
+        <ul class="facts" aria-label="Условия записи">
+          <li class="facts__item">
+            <span class="facts__dot" aria-hidden="true"></span>
+            <span>Расчёт сразу</span>
+          </li>
+          <li class="facts__item">
+            <span class="facts__dot" aria-hidden="true"></span>
+            <span>Без звонков</span>
+          </li>
+          <li class="facts__item">
+            <span class="facts__dot" aria-hidden="true"></span>
+            <span>Ежедневно 09:00–20:00</span>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="main">
+      <form id="booking-form" class="configurator" novalidate>
+        <div class="steps-card">
+          <!-- Шаг 1: Услуга и класс авто -->
+          <section class="step" aria-labelledby="step-service-heading">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">01</span>
+              <h2 id="step-service-heading" class="step__title">Услуга и класс автомобиля</h2>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="service-label">Выберите направление</span>
+              <div class="service-grid" role="radiogroup" aria-labelledby="service-label" id="service-list">
+                <!-- Заполняется из app.js -->
+              </div>
+            </div>
+
+            <div class="field-group field-group--compact">
+              <span class="field-label" id="class-label">Класс автомобиля</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="class-label" id="class-list">
+                <!-- Заполняется из app.js -->
+              </div>
+            </div>
+          </section>
+
+          <!-- Шаг 2: Дата и время -->
+          <section class="step" aria-labelledby="step-datetime-heading">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">02</span>
+              <h2 id="step-datetime-heading" class="step__title">Дата и время визита</h2>
+            </div>
+
+            <div class="datetime-grid">
+              <div class="field-group field-group--compact">
+                <span class="field-label" id="day-label">Дата</span>
+                <div class="date-grid" role="radiogroup" aria-labelledby="day-label" id="day-list">
+                  <!-- 6 ближайших дней (3x2) из app.js -->
+                </div>
+                <p class="field-error" id="day-error" role="alert"></p>
+              </div>
+
+              <div class="field-group field-group--compact">
+                <span class="field-label" id="time-label">Время</span>
+                <div class="slot-grid" role="radiogroup" aria-labelledby="time-label" id="time-list">
+                  <!-- 6 слотов 09:00–19:00 из app.js -->
+                </div>
+                <p class="field-note" id="time-note" hidden></p>
+                <p class="field-error" id="time-error" role="alert"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Шаг 3: Данные автомобиля и контакт -->
+          <section class="step" aria-labelledby="step-details-heading">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">03</span>
+              <h2 id="step-details-heading" class="step__title">Автомобиль и контакты</h2>
+            </div>
+
+            <div class="inputs-grid">
+              <div class="field-group field-group--compact">
+                <label class="field-label" for="car-model">Марка и модель авто</label>
+                <input
+                  type="text"
+                  id="car-model"
+                  name="carModel"
+                  class="input"
+                  placeholder="Например, Toyota Camry"
+                  autocomplete="off"
+                  maxlength="80"
+                  required
+                >
+                <p class="field-error" id="car-model-error" role="alert"></p>
+              </div>
+
+              <div class="field-group field-group--compact">
+                <label class="field-label" for="phone">Телефон</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="input"
+                  placeholder="+7 (999) 000-00-00"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  maxlength="18"
+                  required
+                >
+                <p class="field-hint">Номер РФ: +7, 7, 8 или 10 цифр.</p>
+                <p class="field-error" id="phone-error" role="alert"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Правая колонка (ПК sticky) / итоговый блок перед кнопкой (мобильные) -->
+        <aside class="configurator__aside" aria-label="Итог записи">
+          <div class="summary-card">
+            <div class="summary-card__head">
+              <h2 class="summary-card__title">Ваша запись</h2>
+              <span class="summary-card__status">Предварительный расчёт</span>
+            </div>
+
+            <div class="summary-price" aria-live="polite">
+              <span class="summary-price__label">Ориентировочная стоимость</span>
+              <div class="summary-price__value" id="summary-price">45 000 – 65 000 ₽</div>
+              <p class="summary-price__note">Точную цену мастер подтвердит после осмотра авто.</p>
+            </div>
+
+            <dl class="summary-list">
+              <div class="summary-list__row">
+                <dt class="summary-list__key">Услуга</dt>
+                <dd class="summary-list__val" id="summary-service">Оклейка плёнкой</dd>
+              </div>
+              <div class="summary-list__row">
+                <dt class="summary-list__key">Класс авто</dt>
+                <dd class="summary-list__val" id="summary-class">Седан</dd>
+              </div>
+              <div class="summary-list__row">
+                <dt class="summary-list__key">Дата и время</dt>
+                <dd class="summary-list__val" id="summary-datetime">Выберите дату и время</dd>
+              </div>
+            </dl>
+
+            <button type="submit" class="btn btn--primary" id="submit-btn">
+              Записаться
+            </button>
+
+            <p class="summary-card__footnote">
+              Без предоплаты · подтверждение в мессенджере или по телефону
+            </p>
+          </div>
+        </aside>
+      </form>
+
+      <!-- Результат отправки в демо-режиме -->
+      <section id="demo-result" class="result-card" hidden aria-live="polite">
+        <div class="result-card__badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="result-card__title">
+          [Демо-режим] Так заявка прилетит мастеру (ВК / MAX / Telegram / почта)
+        </h2>
+        <p class="result-card__subtitle">
+          Внешние запросы отключены — данные остались локально в браузере.
+        </p>
+
+        <div class="lead-card" id="lead-card-content">
+          <!-- Заполняется из app.js -->
+        </div>
+
+        <button type="button" class="btn btn--secondary" id="reset-booking">
+          Новая заявка
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Локальный виджет онлайн-записи · без внешних сервисов и трекеров</p>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
